@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { returnPath } from '@/lib/auth/return-path'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -28,7 +28,6 @@ type LoginValues = z.infer<typeof loginSchema>
 
 // 登录表单（客户端组件）
 export function LoginForm({ from }: { from?: string }) {
-  const router = useRouter()
   const signIn = useAuthStore((s) => s.signIn)
   const addToast = useUIStore((s) => s.addToast)
   const [showPassword, setShowPassword] = useState(false)
@@ -76,8 +75,7 @@ export function LoginForm({ from }: { from?: string }) {
       window.localStorage.removeItem(REMEMBER_KEY)
     }
     addToast({ type: 'success', message: '登录成功' })
-    router.push(from || '/')
-    router.refresh()
+    window.location.replace(returnPath(from))
   }
 
   return (
