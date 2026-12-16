@@ -24,7 +24,9 @@ export async function proxy(request: NextRequest) {
   }
 
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-    return NextResponse.redirect(new URL('/login', request.url))
+    const loginUrl = new URL('/login', request.url)
+    loginUrl.searchParams.set('from', pathname)
+    return NextResponse.redirect(loginUrl)
   }
 
   const response = NextResponse.next({
@@ -67,6 +69,7 @@ export async function proxy(request: NextRequest) {
 
     if (company?.status !== 'approved') {
       const authUrl = new URL('/mine/auth', request.url)
+      authUrl.searchParams.set('from', pathname)
       return NextResponse.redirect(authUrl)
     }
   }
