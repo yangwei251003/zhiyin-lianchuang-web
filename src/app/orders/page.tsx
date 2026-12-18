@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import { LocalSpec } from '@/components/order/LocalSpec'
 import { Factory, Plus, ShoppingBag } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import { Container } from '@/components/layout/Container'
@@ -125,6 +126,7 @@ export default async function OrdersPage({ searchParams }: OrdersPageProps) {
 
       <Container className="mt-8">
         <BrainContextLauncher context="order" label="整理需求核对项" description="在发布或报价前，先把规格、工艺、交期和地区整理为可确认字段。" />
+        <LocalSpec />
         <OrderList
           initialOrders={ordersWithCount}
           totalCount={count ?? 0}

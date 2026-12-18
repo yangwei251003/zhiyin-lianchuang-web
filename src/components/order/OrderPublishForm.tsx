@@ -1,5 +1,6 @@
 'use client'
 
+import { LocalSpec } from '@/components/order/LocalSpec'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -97,6 +98,12 @@ export function OrderPublishForm({ orderId, initialValues }: { orderId?: string;
 
   return (
     <Card padding="lg" className="animate-fade-in-up">
+      {!orderId && <LocalSpec append={line => {
+        const text = [descValue, line].filter(Boolean).join('\n')
+        if (descValue.includes(line) || text.length > 500) return false
+        setValue('description', text, { shouldValidate: true, shouldDirty: true })
+        return true
+      }} />}
       <form onSubmit={handleSubmit((values) => onSubmit(values, 'publish'))} className="space-y-5">
         {/* 标题 */}
         <Input
